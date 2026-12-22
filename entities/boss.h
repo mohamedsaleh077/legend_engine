@@ -12,9 +12,9 @@ typedef struct {
 extern Boss_t *bosses;
 
 int init_bosses();
-int generate_info(int boss_id);
+void build_battle_info(int boss_id);
 void render_battel(int boss_id);
-void fight(int boss_id);
+void fight();
 
 
 #endif

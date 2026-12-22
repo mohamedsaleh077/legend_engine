@@ -4,7 +4,6 @@
 #include <stdlib.h>
 #include "../entities/entity.h"
 #include "../dialogs/dialogs.h"
-#include "../global/dynamic_array.h"
 #include "../game/actions.h"
 #include "../entities/npc.h"
 #include "../entities/items.h"

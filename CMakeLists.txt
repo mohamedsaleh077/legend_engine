@@ -42,7 +42,7 @@ if(EXISTS "${TARGET_DIR}/SDL_ttf/.git")
     message(STATUS "SDL_ttf Source exists")
 else()
     message(STATUS "SDL_ttf Source cloning")
-    FetchContent_MakeAvailable(SD3_TTF)
+    FetchContent_MakeAvailable(SDL3_TTF)
 endif()
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
@@ -52,8 +52,16 @@ set(SDLTTF_VENDORED ON)
 
 # This assumes the SDL source is available in vendored/SDL
 add_subdirectory(vendored/SDL EXCLUDE_FROM_ALL)
+if(CROSS_COMPILE_WINDOWS)
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++ -static")
+    set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -static-libgcc -static-libstdc++ -static")
+endif()
 # add_subdirectory(vendored/SDL_mixer EXCLUDE_FROM_ALL)
 add_subdirectory(vendored/SDL_ttf EXCLUDE_FROM_ALL)
+if(CROSS_COMPILE_WINDOWS AND TARGET SDL3_ttf)
+    target_link_options(SDL3_ttf PRIVATE -static-libgcc -static-libstdc++ -static)
+endif()
+
 
 # Create your game executable target as usual
 add_executable(main WIN32 
@@ -62,7 +70,6 @@ add_executable(main WIN32
     ./mem/cleanup.c 
 
     ./global/globals.c 
-    ./global/dynamic_array.c 
     ./global/iterate_event.c
     ./global/system_events.c
 
@@ -86,12 +93,17 @@ add_executable(main WIN32
     ./audio/audio.c
 )
 
-# target_compile_options(main PRIVATE -fsanitize=address -g)
+target_compile_options(main PRIVATE -g -O0 -Wall -Wextra -Wshadow -Wformat=2 -Werror=return-type )
 # target_link_options(main PRIVATE -fsanitize=address)
 
 # Link to the actual SDL3 library.
 # SDL3_mixer::SDL3_mixer
 target_link_libraries(main PRIVATE SDL3_ttf::SDL3_ttf  SDL3::SDL3 m)
+
+if(CROSS_COMPILE_WINDOWS)
+    target_link_options(main PRIVATE -static-libgcc -static-libstdc++ -static)
+    
+endif()
 
 add_custom_command(
     TARGET main

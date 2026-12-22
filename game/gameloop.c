@@ -41,7 +41,6 @@ void current_rendering_screen()
             break;
         
         case FIGHT:
-            generate_info(0);
             render_battel(0);
     }
 }

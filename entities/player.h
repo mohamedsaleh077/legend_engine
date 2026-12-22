@@ -7,7 +7,7 @@
 #define PLAYER_SAVE_FILE_PATH "/save.bin"
 
 typedef struct {
-    int HP;  // Health Points
+    unsigned int HP;  // Health Points
     // int MP;  // Magic Points
     int ATK; // ATtaCk
     int DEF; // DEFence
@@ -65,11 +65,12 @@ typedef struct {
 extern Player_t *player;
 
 static int get_save_file(char* save_file_path);
-static int init_player_struct(void);
+int init_player_struct(void);
 static int creat_save_file(char* save_file_path);
 int save_player_status(void);
 static int load_save_file(void);
 
+int init_player_struct(void);
 int init_player(void);
 void render_player(void);
 static void update_face(void);

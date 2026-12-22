@@ -9,6 +9,7 @@
 #include "entity.h"
 #include "./npc.h"
 #include "items.h"
+#include "boss.h"
 
 #include "../audio/audio.h"
 
@@ -72,16 +73,16 @@ int init_player_struct()
     player->status.EXP = 0;
     player->status.LVL = 1;
 
-    player->base.HP = 30;
-    player->base.ATK = 10;
-    player->base.DEF= 10;
-    player->base.LCK = 10;
+    player->base.HP = 20;
+    player->base.ATK = 5;
+    player->base.DEF= 5;
+    player->base.LCK = 3;
 
-    player->base.ACC = 5;
-    player->base.EVA = 5;
-    player->base.SPD = 5;
+    player->base.ACC = 1;
+    player->base.EVA = 1;
+    player->base.SPD = 1;
 
-    player->status.CHP = 30;
+    player->status.CHP = 20;
 
     player->status.EQS = -1;
     player->status.EQW = -1;
@@ -289,7 +290,7 @@ void do_action()
         if(map_info[new_coord.index].type == BOSS)
         {
             play_sfx(2);
-            // map_info[new_coord.index].type = GROUND;
+            build_battle_info(map_info[new_coord.index].id);
             current_screen = FIGHT;
         }
     // }else{
