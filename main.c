@@ -1,4 +1,7 @@
-#include "SDL3/SDL_audio.h"
+#define SDL_MAIN_USE_CALLBACKS 1  /* use the callbacks instead of main() */
+#include <SDL3/SDL_main.h>
+
+// importing initial functions from components
 #include "entities/boss.h"
 #include "global/globals.h"
 #include "global/system_events.h"
@@ -7,7 +10,6 @@
 
 #include "map/map.h"
 
-#include "SDL3/SDL_init.h"
 #include "entities/items.h"
 #include "entities/npc.h"
 #include "entities/player.h"
@@ -19,9 +21,6 @@
 #include "game/gameloop.h"
 
 #include "audio/audio.h"
-
-#define SDL_MAIN_USE_CALLBACKS 1  /* use the callbacks instead of main() */
-#include <SDL3/SDL_main.h>
 
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[])
 {
