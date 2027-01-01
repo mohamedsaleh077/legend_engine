@@ -2,7 +2,7 @@
 #include "SDL3/SDL_audio.h"
 #include "SDL3/SDL_stdinc.h"
 
-int init_stearms(){
+int init_streams(){
 
     /* Create our audio stream in the same format as the .wav file. It'll convert to what the audio hardware wants. */
     music = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &wav_data[0].spec, NULL, NULL);
