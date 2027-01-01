@@ -2,7 +2,7 @@
 #define AUDIO_H
 #include "../global/globals.h"
 
-int init_stearms(void);
+int init_streams(void);
 int init_audio_files(void);
 void cleanup_audio(void);
 void play_music(int id);
